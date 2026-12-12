@@ -161,6 +161,7 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
       <form class="order-form" action="https://web3forms.com" method="POST">
         <input type="hidden" name="access_key" value="493e8d70-fdec-406e-8408-48635c29bd23">
         <input type="hidden" name="Nail_Set" id="hidden-set">
+        <input type="hidden" name="redirect" value="https://github.io">
         <input type="text" name="Customer_Name" placeholder="Full Name *" required>
         <input type="tel" name="Phone_WhatsApp" placeholder="Phone / WhatsApp *" required>
         <select name="Nail_Size" required>
@@ -307,6 +308,11 @@ function sendChat(){
   for(const item of kb){if(item.k.some(k=>t.includes(k))&&!used.has(item.id)){used.add(item.id);ans=item.a;break;}}
   if(!ans)ans='🎀 '+curT.cWelcome+' — Cloudandcuticle@gmail.com';
   setTimeout(()=>{clearInterval(anim);typing.textContent=ans;w.scrollTop=w.scrollHeight;},30000);
+}
+if(location.search.includes('ordered=1')){
+  go('shop');
+  alert('🎀 Order Confirmed! Thank you angel—Navika, Naysa, Mira & Nandika have received your order in Gmail! ☁️');
+  history.replaceState(null,'',location.pathname);
 }
 </script>
 </body>
