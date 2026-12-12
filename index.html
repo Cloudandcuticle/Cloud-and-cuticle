@@ -44,9 +44,6 @@ input,select,textarea{padding:7px 12px;border-radius:14px;border:1.5px solid #F4
 .order-form{display:flex;flex-direction:column;gap:8px;max-width:420px;margin:10px auto 0}
 .pay-box{display:none;background:#FFF5F7;border:1.5px dashed #F4A6C0;border-radius:14px;padding:10px;flex-direction:column;gap:7px}
 .pay-box.show{display:flex}
-.pay-row{display:flex;gap:6px}
-.pay-row input{width:50%}
-.receipt{background:#FFF5F7;border:1.5px solid #F4A6C0;border-radius:14px;padding:12px;margin:10px auto;max-width:420px;text-align:left;font-size:.88em;line-height:1.5}
 .chat-fab{position:fixed;bottom:38px;right:16px;background:#D86C91;color:#FFF;border:2px solid #FFF;border-radius:30px;padding:10px 16px;font-family:Georgia,serif;font-weight:bold;font-size:.88em;cursor:pointer;box-shadow:0 4px 12px rgba(216,108,145,.35);z-index:100}
 .chat-popup{display:none;position:fixed;bottom:84px;right:16px;width:305px;background:#FFF;border:2px solid #F4A6C0;border-radius:18px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:100;text-align:left}
 .chat-popup.open{display:block}
@@ -96,7 +93,6 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
   <div id="faq" class="screen"><div class="box" id="box-faq"></div></div>
   <div id="about" class="screen"><div class="box" id="box-about"></div></div>
   <div id="order" class="screen"><div class="box" id="box-order"></div></div>
-  <div id="receipt" class="screen"><div class="box" id="box-receipt"></div></div>
 </main>
 <button type="button" class="chat-fab" id="chat-fab">💬 Chat with Us</button>
 <div class="chat-popup" id="chat-popup">
@@ -138,30 +134,57 @@ document.getElementById('box-about').innerHTML = `
   <h2 style="color:#D86C91;margin-top:0;">💖 About Cloud & Cuticle</h2>
   <p style="font-size:0.9em;line-height:1.5;">Founded by 4 besties — <b>Navika, Naysa, Mira, and Nandika</b>! Every set is hand-painted with 5+ layers of gel polish.</p>
   <button type="button" class="btn" data-go="shop">Browse Sets 🎀</button>`;
-
 document.getElementById('box-order').innerHTML = `
   <h2 style="color:#D86C91;margin-top:0;">💌 Complete Your Order</h2>
   <p id="order-summary" style="font-weight:bold;color:#8E6E78;margin:4px 0;"></p>
-  <form class="order-form" action="https://api.web3forms.com/submit" method="POST">
+  <form class="order-form" action="https://web3forms.com" method="POST">
     <input type="hidden" name="access_key" value="493e8d70-fdec-406e-8408-48635c29bd23">
     <input type="hidden" name="Nail_Set" id="hidden-set">
     <input type="text" name="Customer_Name" placeholder="Full Name *" required>
     <input type="tel" name="Phone_WhatsApp" placeholder="Phone / WhatsApp *" required>
     <select name="Nail_Size" required>
       <option value="">Select Size *</option>
-      <option value="XS">XS</option><option value="S">S</option><option value="M">M</option><option value="L">L</option>
+      <option value="XS">XS (14, 11, 12, 11, 8 mm)</option>
+      <option value="S">S (15, 12, 13, 12, 9 mm)</option>
+      <option value="M">M (16, 13, 14, 13, 10 mm)</option>
+      <option value="L">L (17, 14, 15, 14, 11 mm)</option>
     </select>
-    <select name="Payment" required>
-      <option value="">Payment Method *</option>
-      <option value="COD">Cash on Delivery (COD)</option>
-      <option value="UPI">UPI / GPay / PhonePe (cloudandcuticle@okaxis)</option>
+    <select name="Payment_Method" id="o-pay" onchange="togglePayBox()" required>
+      <option value="">Select Payment Method *</option>
+      <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+      <option value="UPI / GPay / PhonePe">UPI / GPay / PhonePe</option>
+      <option value="Card / PayPal">Card / PayPal</option>
     </select>
+
+    <div class="pay-box" id="upi-box">
+      <div style="font-size:.82em;color:#D86C91;font-weight:bold;">📲 Pay via UPI: cloudandcuticle@okaxis</div>
+      <input type="text" name="Customer_UPI_ID" id="u-id" placeholder="Your UPI ID (e.g. name@oksbi)">
+      <input type="text" name="UPI_Transaction_Ref" id="u-ref" placeholder="12-Digit UPI Transaction / UTR ID">
+    </div>
+
+    <div class="pay-box" id="card-box">
+      <div style="font-size:.82em;color:#D86C91;font-weight:bold;">💳 Card / PayPal Verification</div>
+      <input type="text" name="Cardholder_or_PayPal" id="c-name" placeholder="Name on Card or PayPal Email">
+      <input type="text" name="Card_Last_4_or_TxnID" id="c-num" maxlength="20" placeholder="Last 4 Digits of Card / PayPal Txn ID">
+    </div>
+
     <textarea name="Address" rows="2" placeholder="Full Shipping Address *" required></textarea>
     <div style="display:flex;gap:8px;justify-content:center;">
       <button type="button" class="btn" style="background:#8E6E78;" data-go="shop">← Back</button>
-      <button type="submit" class="btn">Confirm Order 🎀</button>
+      <button type="submit" class="btn" id="pay-submit-btn">Confirm Order 🎀</button>
     </div>
   </form>`;
+
+function togglePayBox(){
+  const v = document.getElementById('o-pay').value;
+  document.getElementById('upi-box').classList.toggle('show', v === 'UPI / GPay / PhonePe');
+  document.getElementById('card-box').classList.toggle('show', v === 'Card / PayPal');
+  document.getElementById('u-id').required = (v === 'UPI / GPay / PhonePe');
+  document.getElementById('u-ref').required = (v === 'UPI / GPay / PhonePe');
+  document.getElementById('c-name').required = (v === 'Card / PayPal');
+  document.getElementById('c-num').required = (v === 'Card / PayPal');
+  document.getElementById('pay-submit-btn').textContent = (v === 'Cash on Delivery (COD)' || !v) ? 'Confirm Order 🎀' : 'Submit Payment & Order 💌';
+}
 const langs=[['en','🇬🇧 English'],['hi','🇮🇳 हिंदी'],['es','🇪🇸 Español'],['fr','🇫🇷 Français'],['ko','🇰🇷 한국어'],['ja','🇯🇵 日本語'],['zh','🇨🇳 中文'],['ar','🇸🇦 العربية'],['de','🇩🇪 Deutsch'],['pt','🇧🇷 Português'],['ru','🇷🇺 Русский'],['it','🇮🇹 Italiano'],['bn','🇮🇳 বাংলা'],['ta','🇮🇳 தமிழ்'],['te','🇮🇳 తెలుగు'],['mr','🇮🇳 मराठी'],['gu','🇮🇳 ગુજરાતી'],['pa','🇮🇳 ਪੰਜਾਬੀ'],['ur','🇵🇰 اردو'],['tr','🇹🇷 Türkçe'],['vi','🇻🇳 Tiếng Việt'],['th','🇹🇭 ไทย'],['id','🇮🇩 Indonesia']];
 const grid=document.getElementById('lang-grid');
 langs.forEach(([c,l])=>{const b=document.createElement('button');b.type='button';b.className='lang-btn';b.textContent=l;b.onclick=()=>setLang(c,l);grid.appendChild(b);});
@@ -170,72 +193,14 @@ const tr={
   en:{tag:"Dreamy, handmade coquette press-on nails by 4 besties",shop:"✨ Shop Sets",sizing:"📏 Nail Sizes",reviews:"💌 Reviews",faq:"❓ FAQ",about:"💖 About Us",head:"✨ Signature Coquette Sets ✨",p1:"Ballet Slipper Bow",d1:"Sheer milky pink with 3D satin bows & tiny pearls.",p2:"Strawberry Milk Glaze",d2:"Glossy chrome pink aura with dainty heart charms.",p3:"Angel Cloud French",d3:"Soft white airbrushed tips with silver star sparkles.",ord:"Order Set 💌",chat:"💬 Chat with Us",cTitle:"🎀 Nail Bestie Assistant",cWelcome:"Hi angel! 🎀 Ask about sizing, prices, glue, shipping, or Navika, Naysa, Mira & Nandika!",cPh:"Type your question...",cSend:"Send",foot:"🎀 Handmade by Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
   hi:{tag:"4 बेस्टीज़ द्वारा बनाए गए हैंडमेड प्रेस-ऑन नेल्स",shop:"✨ नेल्स खरीदें",sizing:"📏 नेल साइज़",reviews:"💌 रिव्यू",faq:"❓ प्रश्न",about:"💖 हमारे बारे में",head:"✨ सिग्नेचर नेल सेट्स ✨",p1:"बैले स्लिपर बो",d1:"3D बो और मोतियों के साथ मिल्की पिंक।",p2:"स्ट्रॉबेरी मिल्क ग्लेज़",d2:"हार्ट चार्म्स के साथ ग्लॉसी पिंक ऑरा।",p3:"एंजेल क्लाउड फ्रेंच",d3:"सिल्वर स्टार स्पार्कल्स के साथ व्हाइट टिप्स।",ord:"ऑर्डर करें 💌",chat:"💬 चैट करें",cTitle:"🎀 नेल बेस्टी असिस्टेंट",cWelcome:"नमस्ते! 🎀 साइज़, कीमत, ग्लू या Navika, Naysa, Mira और Nandika के बारे में पूछें!",cPh:"सवाल लिखें...",cSend:"भेजें",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
   es:{tag:"Uñas postizas coquette hechas a mano por 4 amigas",shop:"✨ Tienda",sizing:"📏 Tallas",reviews:"💌 Reseñas",faq:"❓ Preguntas",about:"💖 Nosotras",head:"✨ Sets Coquette ✨",p1:"Lazo de Bailarina",d1:"Rosa lechoso con lazos 3D y perlas.",p2:"Glaseado de Fresa",d2:"Aura rosa cromado con corazones.",p3:"Francesa Nube",d3:"Puntas blancas con estrellas.",ord:"Pedir 💌",chat:"💬 Chatea",cTitle:"🎀 Asistente",cWelcome:"¡Hola! 🎀 Pregunta sobre tallas, precios, envíos o Navika, Naysa, Mira y Nandika.",cPh:"Escribe aquí...",cSend:"Enviar",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
-  fr:{tag:"Faux ongles coquette faits main par 4 meilleures amies",shop:"✨ Boutique",sizing:"📏 Tailles",reviews:"💌 Avis",faq:"❓ FAQ",about:"💖 À propos",head:"✨ Nos Sets Coquette ✨",p1:"Nœud Ballerine",d1:"Rose laiteux avec nœuds 3D et perles.",p2:"Glaçage Fraise",d2:"Aura rose chromée avec petits cœurs.",p3:"French Nuage",d3:"Pointes blanches avec étoiles.",ord:"Commander 💌",chat:"💬 Discuter",cTitle:"🎀 Assistante",cWelcome:"Coucou ! 🎀 Pose tes questions sur les tailles, prix ou Navika, Naysa, Mira et Nandika !",cPh:"Ta question...",cSend:"Envoyer",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"}
-};
-
-let curLang='en',used=new Set();
-function go(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  const t=document.getElementById(id);if(t)t.classList.add('active');
-  const nb=document.getElementById('b-'+id);if(nb)nb.classList.add('active');
-}
-function setLang(c,l){
-  curLang=tr[c]?c:'en';used.clear();
-  document.getElementById('top-lang').textContent='🌐 '+l.replace(/^[^\s]+\s/,'');
-  const t=tr[curLang];
-  ['t-tag','b-shop','b-sizing','b-reviews','b-faq','b-about','t-shop-head','p1-name','p1-desc','p2-name','p2-desc','p3-name','p3-desc','chat-fab','chat-title','chat-welcome','chat-send','t-foot'].forEach((id,i)=>{
-    const k=['tag','shop','sizing','reviews','faq','about','head','p1','d1','p2','d2','p3','d3','chat','cTitle','cWelcome','cSend','foot'];
-    document.getElementById(id).textContent=t[k[i]];
-  });
-  document.getElementById('chat-in').placeholder=t.cPh;
-  document.querySelectorAll('.order-btn').forEach(b=>b.textContent=t.ord);
-  go('shop');
-}
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
-  const o=e.target.closest('[data-order]');if(o){
-    const p=o.dataset.order.split('|');
-    document.getElementById('order-summary').textContent='Selected: '+p[0]+' ('+p[1]+')';
-    document.getElementById('hidden-set').value=p[0]+' ('+p[1]+')';
-    go('order');
-  }
-});
-document.getElementById('rev-btn').onclick=()=>{
-  const n=document.getElementById('r-name').value.trim(),txt=document.getElementById('r-text').value.trim();
-  if(!n||!txt)return alert("Enter name & review! 💖");
-  const em=document.getElementById('no-rev-msg');if(em)em.remove();
-  const d=document.createElement('div');d.className='rev-item';d.innerHTML='<b>'+n+'</b> — <i>"'+txt+'"</i>';
-  document.getElementById('rev-list').prepend(d);document.getElementById('r-name').value='';document.getElementById('r-text').value='';
-};
-document.getElementById('chat-fab').onclick=()=>document.getElementById('chat-popup').classList.toggle('open');
-document.getElementById('chat-close').onclick=()=>document.getElementById('chat-popup').classList.remove('open');
-document.getElementById('chat-send').onclick=sendChat;
-document.getElementById('chat-in').onkeypress=e=>{if(e.key==='Enter')sendChat();};
-
-function sendChat(){
-  const i=document.getElementById('chat-in'),q=i.value.trim();if(!q)return;i.value='';
-  const w=document.getElementById('chat-win'),u=document.createElement('div');u.className='msg user';u.textContent=q;w.appendChild(u);
-  const row=document.createElement('div');row.className='bot-row';
-  const ring=document.createElement('div');ring.className='bot-ring';
-  const av=document.createElement('img');av.src='logo.jpg';av.alt='Bot';ring.appendChild(av);
-  const typing=document.createElement('div');typing.className='msg bot';typing.textContent='•••';
-  row.appendChild(ring);row.appendChild(typing);w.appendChild(row);w.scrollTop=w.scrollHeight;
-  let dots=0,anim=setInterval(()=>{dots=(dots%3)+1;typing.textContent='•'.repeat(dots);},500);
-  const t=q.toLowerCase(),curT=tr[curLang]||tr.en;
-  const kb=[
-    {id:'price',k:['price','cost','much','rupee','dollar','₹','$'],a:'💸 ₹220 ($2.65) – ₹280 ($3.35) max (+ Free Prep Kit)!'},
-    {id:'size',k:['size','fit','mm','xs','small','medium','large'],a:'📏 XS: 14mm | S: 15mm | M: 16mm | L: 17mm. Size up if between sizes!'},
-    {id:'wear',k:['last','long','glue','tab','water','shower'],a:'⏳ Sticky tabs last 2–4 days; nail glue lasts 2–3 weeks!'},
-    {id:'reuse',k:['reus','remove','soak'],a:'♻️ Soak in warm soapy water for 10 mins & reuse up to 5 times!'},
-    {id:'founders',k:['who','about','bestie','navika','naysa','mira','nandika'],a:'💖 Founded by Navika, Naysa, Mira & Nandika!'},
-    {id:'contact',k:['email','gmail','contact','custom'],a:'📧 Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com'}
-  ];
-  let ans=null;
-  for(const item of kb){if(item.k.some(k=>t.includes(k))&&!used.has(item.id)){used.add(item.id);ans=item.a;break;}}
-  if(!ans)ans='🎀 '+curT.cWelcome+' — Cloudandcuticle@gmail.com';
-  setTimeout(()=>{clearInterval(anim);typing.textContent=ans;w.scrollTop=w.scrollHeight;},30000);
-}
-</script>
-</body>
-</html>
+  fr:{tag:"Faux ongles coquette faits main par 4 meilleures amies",shop:"✨ Boutique",sizing:"📏 Tailles",reviews:"💌 Avis",faq:"❓ FAQ",about:"💖 À propos",head:"✨ Nos Sets Coquette ✨",p1:"Nœud Ballerine",d1:"Rose laiteux avec nœuds 3D et perles.",p2:"Glaçage Fraise",d2:"Aura rose chromée avec petits cœurs.",p3:"French Nuage",d3:"Pointes blanches avec étoiles.",ord:"Commander 💌",chat:"💬 Discuter",cTitle:"🎀 Assistante",cWelcome:"Coucou ! 🎀 Pose tes questions sur les tailles, prix ou Navika, Naysa, Mira et Nandika !",cPh:"Ta question...",cSend:"Envoyer",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  ko:{tag:"4명의 절친이 만든 코케트 수제 네일팁",shop:"✨ 네일 쇼핑",sizing:"📏 사이즈표",reviews:"💌 리뷰",faq:"❓ 질문",about:"💖 브랜드 소개",head:"✨ 시그니처 세트 ✨",p1:"발레 슬리퍼 보우",d1:"3D 새틴 리본과 진주 밀키 핑크.",p2:"딸기 우유 글레이즈",d2:"하트 파츠 핑크 크롬 오라.",p3:"엔젤 클라우드 프렌치",d3:"실버 별빛 화이트 프렌치.",ord:"주문하기 💌",chat:"💬 채팅 상담",cTitle:"🎀 네일 챗봇",cWelcome:"안녕! 🎀 사이즈, 가격, 배송 또는 Navika, Naysa, Mira, Nandika에 대해 물어보세요!",cPh:"질문 입력...",cSend:"전송",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  ja:{tag:"親友4人で手作りしたコケットネイルチップ",shop:"✨ ショップ",sizing:"📏 サイズ表",reviews:"💌 レビュー",faq:"❓ 質問",about:"💖 私たちについて",head:"✨ コケットセット ✨",p1:"バレエスリッパーボウ",d1:"3Dリボンと小粒パール付きミルキーピンク。",p2:"ストロベリーミルク",d2:"ハートチャーム付きピンクオーラネイル。",p3:"エンジェルクラウド",d3:"シルバーの星が輝くホワイトフレンチ。",ord:"注文する 💌",chat:"💬 チャット",cTitle:"🎀 アシスタント",cWelcome:"こんにちは！🎀 サイズ、価格、配送、Navika・Naysa・Mira・Nandikaについて聞いてね！",cPh:"質問を入力...",cSend:"送信",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  zh:{tag:"4位闺蜜纯手工打造的蝴蝶结穿戴甲",shop:"✨ 选购美甲",sizing:"📏 尺码表",reviews:"💌 评价",faq:"❓ 常见问题",about:"💖 关于我们",head:"✨ 招牌穿戴甲系列 ✨",p1:"芭蕾舞鞋蝴蝶结",d1:"牛奶粉底色配3D缎带蝴蝶结与小珍珠。",p2:"草莓牛奶釉光",d2:"粉色猫眼极光配爱心饰品。",p3:"天使云朵法式",d3:"白色法式边配银色星芒闪片。",ord:"立即订购 💌",chat:"💬 在线咨询",cTitle:"🎀 美甲助手",cWelcome:"你好呀！🎀 欢迎咨询尺码、价格、发货或 Navika、Naysa、Mira 和 Nandika！",cPh:"输入问题...",cSend:"发送",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  ar:{tag:"أظافر صناعية يدوية من صنع 4 صديقات",shop:"✨ تسوقي",sizing:"📏 المقاسات",reviews:"💌 التقييمات",faq:"❓ الأسئلة",about:"💖 من نحن",head:"✨ مجموعات الأظافر ✨",p1:"فيونكة الباليه",d1:"وردي حليبي مع فيونكات ولؤلؤ.",p2:"حليب الفراولة",d2:"هالة وردية لامعة مع قلوب صغيرة.",p3:"فرنش سحابة الملاك",d3:"أطراف بيضاء مع نجوم فضية.",ord:"اطلبي 💌",chat:"💬 تحدثي معنا",cTitle:"🎀 مساعدة الأظافر",cWelcome:"أهلاً بكِ! 🎀 اسأليني عن المقاسات أو الأسعار أو Navika و Naysa و Mira و Nandika!",cPh:"اكتبي سؤالك...",cSend:"إرسال",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  de:{tag:"Handgemachte Coquette-Nägel von 4 Besties",shop:"✨ Shop",sizing:"📏 Größen",reviews:"💌 Bewertungen",faq:"❓ FAQ",about:"💖 Über uns",head:"✨ Signature Sets ✨",p1:"Ballettschuh-Schleife",d1:"Milchiges Rosa mit 3D-Schleifen & Perlen.",p2:"Erdbeermilch-Glasur",d2:"Rosa Chrom-Aura mit Herz-Charms.",p3:"Engelswolken-French",d3:"Weiche weiße Spitzen mit Sternen.",ord:"Bestellen 💌",chat:"💬 Chat",cTitle:"🎀 Assistent",cWelcome:"Hallo! 🎀 Frag mich zu Größen, Preisen oder Navika, Naysa, Mira & Nandika!",cPh:"Frage eingeben...",cSend:"Senden",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  pt:{tag:"Unhas postiças feitas à mão por 4 amigas",shop:"✨ Loja",sizing:"📏 Tamanhos",reviews:"💌 Avaliações",faq:"❓ FAQ",about:"💖 Sobre nós",head:"✨ Sets Coquette ✨",p1:"Laço de Bailarina",d1:"Rosa leitoso com laços 3D e pérolas.",p2:"Glacê de Morango",d2:"Aura rosa cromada com corações.",p3:"Francesinha Nuvem",d3:"Pontas brancas com brilhos de estrelas.",ord:"Pedir 💌",chat:"💬 Fale Conosco",cTitle:"🎀 Assistente",cWelcome:"Oi! 🎀 Pergunte sobre tamanhos, preços ou Navika, Naysa, Mira e Nandika!",cPh:"Sua pergunta...",cSend:"Enviar",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  ru:{tag:"Накладные ногти ручной работы от 4 подруг",shop:"✨ Магазин",sizing:"📏 Размеры",reviews:"💌 Отзывы",faq:"❓ Вопросы",about:"💖 О нас",head:"✨ Наборы Coquette ✨",p1:"Балетный бантик",d1:"Молочно-розовый с 3D-бантиками и жемчугом.",p2:"Клубничная глазурь",d2:"Розовая аура с сердечками.",p3:"Облачный френч",d3:"Белые кончики со звездами.",ord:"Заказать 💌",chat:"💬 Чат",cTitle:"🎀 Помощник",cWelcome:"Привет! 🎀 Спрашивайте о размерах, ценах или о Navika, Naysa, Mira и Nandika!",cPh:"Введите вопрос...",cSend:"Отправить",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  it:{tag:"Unghie finte fatte a mano da 4 migliori amiche",shop:"✨ Negozio",sizing:"📏 Misure",reviews:"💌 Recensioni",faq:"❓ FAQ",about:"💖 Chi siamo",head:"✨ Set Coquette ✨",p1:"Fiocco Ballerina",d1:"Rosa latte con fiocchi 3D e perline.",p2:"Glassa Fragola",d2:"Aura rosa cromata con cuoricini.",p3:"French Nuvola",d3:"Punte bianche con stelline.",ord:"Ordina 💌",chat:"💬 Chatta",cTitle:"🎀 Assistente",cWelcome:"Ciao! 🎀 Chiedimi di misure, prezzi o Navika, Naysa, Mira e Nandika!",cPh:"Scrivi qui...",cSend:"Invia",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  bn:{tag:"৪ জন বেস্টির হাতে তৈরি কোকেট প্রেস-অন নখ",shop:"✨ নখ কিনুন",sizing:"📏 নখের সাইজ",reviews:"💌 রিভিউ",faq:"❓ প্রশ্ন",about:"💖 আমাদের সম্পর্কে",head:"✨ কোকেট নেল সেট ✨",p1:"ব্যালে স্লিপার বো",d1:"3D বো এবং মুক্তা সহ মিল্কি পিঙ্ক।",p2:"স্ট্রবেরি মিল্ক গ্লেজ",d2:"হার্ট চার্ম সহ গ্লসি পিঙ্ক অরা।",p3:"অ্যাঞ্জেল ক্লাউড ফ্রেঞ্চ",d3:"সিলভার স্টার স্পার্কল সহ হোয়াইট টিপস।",ord:"অর্ডার করুন 💌",chat:"💬 চ্যাট",cTitle:"🎀 নেল অ্যাসিস্ট্যান্ট",cWelcome:"হ্যালো! 🎀 সাইজ, দাম বা Navika, Naysa, Mira ও Nandika সম্পর্কে জিজ্ঞাসা করুন!",cPh:"প্রশ্ন লিখুন...",cSend:"পাঠান",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  ta:{tag:"4 தோழிகளால் செய்யப்பட்ட பிரஸ்-ஆன் நகங்கள்",shop:"✨ கடை",sizing:"📏 அளவுகள்",reviews:"💌 விமர்சனங்கள்",faq:"❓ கேள்விகள்",about:"💖 எங்களை பற்றி",head:"✨ நெயில் செட்கள் ✨",p1:"பாலே ஸ்லிப்பர் போ",d1:"3D வில் மற்றும் முத்துக்கள் கொண்ட மில்கி பிங்க்.",p2:"ஸ்ட்ராபெரி மில்க்",d2:"இதய அழகுடன் பிங்க் குரோம்.",p3:"ஏஞ்சல் கிளவுட் பிரெஞ்ச்",d3:"நட்சத்திரங்களுடன் வெள்ளை நுனிகள்.",ord:"ஆர்டர் செய் 💌",chat:"💬 அரட்டை",cTitle:"🎀 நெயில் உதவியாளர்",cWelcome:"வணக்கம்! 🎀 அளவுகள், விலை அல்லது Navika, Naysa, Mira & Nandika பற்றி கேளுங்கள்!",cPh:"கேள்வியை எழுதுக...",cSend:"அனுப்பு",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
