@@ -279,41 +279,6 @@ document.getElementById('rev-btn').onclick=()=>{
   if(!n||!txt)return alert("Enter name & review! 💖");
   const em=document.getElementById('no-rev-msg');if(em)em.remove();
   const d=document.createElement('div');d.className='rev-item';d.innerHTML='<b>'+n+'</b> — <i>"'+txt+'"</i>';
-  document.getElementById('rev-list').prepend(d);document.getElementById('r-name').value='';document.getElementById('r-text').value='';
-};
-document.getElementById('chat-fab').onclick=()=>document.getElementById('chat-popup').classList.toggle('open');
-document.getElementById('chat-close').onclick=()=>document.getElementById('chat-popup').classList.remove('open');
-document.getElementById('chat-send').onclick=sendChat;
-document.getElementById('chat-in').onkeypress=e=>{if(e.key==='Enter')sendChat();};
-
-function sendChat(){
-  const i=document.getElementById('chat-in'),q=i.value.trim();if(!q)return;i.value='';
-  const w=document.getElementById('chat-win'),u=document.createElement('div');u.className='msg user';u.textContent=q;w.appendChild(u);
-  const row=document.createElement('div');row.className='bot-row';
-  const ring=document.createElement('div');ring.className='bot-ring';
-  const av=document.createElement('img');av.src='logo.jpg';av.alt='Bot';ring.appendChild(av);
-  const typing=document.createElement('div');typing.className='msg bot';typing.textContent='•••';
-  row.appendChild(ring);row.appendChild(typing);w.appendChild(row);w.scrollTop=w.scrollHeight;
-  let dots=0,anim=setInterval(()=>{dots=(dots%3)+1;typing.textContent='•'.repeat(dots);},500);
-  const t=q.toLowerCase(),curT=tr[curLang]||tr.en;
-  const kb=[
-    {id:'price',k:['price','cost','much','rupee','dollar','₹','$'],a:'💸 ₹220 ($2.65) – ₹280 ($3.35) max (+ Free Prep Kit)!'},
-    {id:'size',k:['size','fit','mm','xs','small','medium','large'],a:'📏 XS: 14mm | S: 15mm | M: 16mm | L: 17mm. Size up if between sizes!'},
-    {id:'wear',k:['last','long','glue','tab','water','shower'],a:'⏳ Sticky tabs last 2–4 days; nail glue lasts 2–3 weeks!'},
-    {id:'reuse',k:['reus','remove','soak'],a:'♻️ Soak in warm soapy water for 10 mins & reuse up to 5 times!'},
-    {id:'founders',k:['who','about','bestie','navika','naysa','mira','nandika'],a:'💖 Founded by Navika, Naysa, Mira & Nandika!'},
-    {id:'contact',k:['email','gmail','contact','custom'],a:'📧 Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com'}
-  ];
-  let ans=null;
-  for(const item of kb){if(item.k.some(k=>t.includes(k))&&!used.has(item.id)){used.add(item.id);ans=item.a;break;}}
-  if(!ans)ans='🎀 '+curT.cWelcome+' — Cloudandcuticle@gmail.com';
-  setTimeout(()=>{clearInterval(anim);typing.textContent=ans;w.scrollTop=w.scrollHeight;},30000);
-}
-if(location.search.includes('ordered=1')){
-  go('shop');
-  alert('🎀 Order Confirmed! Thank you angel—Navika, Naysa, Mira & Nandika have received your order in Gmail! ☁️');
-  history.replaceState(null,'',location.pathname);
-}
 </script>
 </body>
 </html>
