@@ -31,9 +31,6 @@ main{flex-grow:1;display:flex;align-items:center;justify-content:center;padding:
 .price{font-weight:bold;font-size:1.08em;color:#8E6E78;margin-top:8px}
 .btn{display:inline-block;background:#F4A6C0;color:#FFF;padding:7px 14px;border-radius:25px;border:none;font-family:Georgia,serif;font-weight:bold;font-size:.85em;margin-top:8px;cursor:pointer}
 .btn:hover{background:#D86C91}
-table{width:100%;max-width:440px;margin:10px auto;border-collapse:collapse;background:#FFF5F7}
-th,td{padding:6px;border:1px solid #F9C6D7;font-size:.88em}
-th{background:#FFE4EC;color:#D86C91}
 .rev-list{max-height:150px;overflow-y:auto;margin-bottom:10px;text-align:left}
 .rev-item{background:#FFF5F7;border:1px solid #F9C6D7;border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.85em}
 .rev-form{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border-top:1px dashed #F4A6C0;padding-top:10px}
@@ -134,6 +131,7 @@ document.getElementById('box-about').innerHTML = `
   <h2 style="color:#D86C91;margin-top:0;">💖 About Cloud & Cuticle</h2>
   <p style="font-size:0.9em;line-height:1.5;">Founded by 4 besties — <b>Navika, Naysa, Mira, and Nandika</b>! Every set is hand-painted with 5+ layers of gel polish.</p>
   <button type="button" class="btn" data-go="shop">Browse Sets 🎀</button>`;
+
 document.getElementById('box-order').innerHTML = `
   <h2 style="color:#D86C91;margin-top:0;">💌 Complete Your Order</h2>
   <p id="order-summary" style="font-weight:bold;color:#8E6E78;margin:4px 0;"></p>
@@ -155,19 +153,16 @@ document.getElementById('box-order').innerHTML = `
       <option value="UPI / GPay / PhonePe">UPI / GPay / PhonePe</option>
       <option value="Card / PayPal">Card / PayPal</option>
     </select>
-
     <div class="pay-box" id="upi-box">
       <div style="font-size:.82em;color:#D86C91;font-weight:bold;">📲 Pay via UPI: cloudandcuticle@okaxis</div>
       <input type="text" name="Customer_UPI_ID" id="u-id" placeholder="Your UPI ID (e.g. name@oksbi)">
       <input type="text" name="UPI_Transaction_Ref" id="u-ref" placeholder="12-Digit UPI Transaction / UTR ID">
     </div>
-
     <div class="pay-box" id="card-box">
       <div style="font-size:.82em;color:#D86C91;font-weight:bold;">💳 Card / PayPal Verification</div>
       <input type="text" name="Cardholder_or_PayPal" id="c-name" placeholder="Name on Card or PayPal Email">
       <input type="text" name="Card_Last_4_or_TxnID" id="c-num" maxlength="20" placeholder="Last 4 Digits of Card / PayPal Txn ID">
     </div>
-
     <textarea name="Address" rows="2" placeholder="Full Shipping Address *" required></textarea>
     <div style="display:flex;gap:8px;justify-content:center;">
       <button type="button" class="btn" style="background:#8E6E78;" data-go="shop">← Back</button>
@@ -206,7 +201,7 @@ const tr={
   ta:{tag:"4 தோழிகளால் செய்யப்பட்ட பிரஸ்-ஆன் நகங்கள்",shop:"✨ கடை",sizing:"📏 அளவுகள்",reviews:"💌 விமர்சனங்கள்",faq:"❓ கேள்விகள்",about:"💖 எங்களை பற்றி",head:"✨ நெயில் செட்கள் ✨",p1:"பாலே ஸ்லிப்பர் போ",d1:"3D வில் மற்றும் முத்துக்கள் கொண்ட மில்கி பிங்க்.",p2:"ஸ்ட்ராபெரி மில்க்",d2:"இதய அழகுடன் பிங்க் குரோம்.",p3:"ஏஞ்சல் கிளவுட் பிரெஞ்ச்",d3:"நட்சத்திரங்களுடன் வெள்ளை நுனிகள்.",ord:"ஆர்டர் செய் 💌",chat:"💬 அரட்டை",cTitle:"🎀 நெயில் உதவியாளர்",cWelcome:"வணக்கம்! 🎀 அளவுகள், விலை அல்லது Navika, Naysa, Mira & Nandika பற்றி கேளுங்கள்!",cPh:"கேள்வியை எழுதுக...",cSend:"அனுப்பு",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
   te:{tag:"4 బెస్టీస్ తయారు చేసిన ప్రెస్-ఆన్ నెయిల్స్",shop:"✨ షాప్",sizing:"📏 సైజులు",reviews:"💌 రివ్యూలు",faq:"❓ ప్రశ్నలు",about:"💖 మా గురించి",head:"✨ నెయిల్ సెట్స్ ✨",p1:"బ్యాలెట్ స్లిప్పర్ బో",d1:"3D బోస్ & ముత్యాలతో మిల్కీ పింక్.",p2:"స్ట్రాబెర్రీ మిల్క్",d2:"హార్ట్ చార్మ్స్‌తో పింక్ ఆరా.",p3:"ఏంజెల్ క్లౌడ్ ఫ్రెంచ్",d3:"సిల్వర్ స్టార్ మెరుపులతో వైట్ టిప్స్.",ord:"ఆర్డర్ 💌",chat:"💬 చాట్",cTitle:"🎀 నెయిల్ అసిస్టెంట్",cWelcome:"హాయ్! 🎀 సైజులు, ధరలు లేదా Navika, Naysa, Mira & Nandika గురించి అడగండి!",cPh:"ప్రశ్న రాయండి...",cSend:"పంపు",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
   mr:{tag:"४ बेस्टीजनी बनवलेले कोक्वेट प्रेस-ऑन नेल्स",shop:"✨ खरेदी करा",sizing:"📏 नेल साईज",reviews:"💌 रिव्ह्यू",faq:"❓ प्रश्न",about:"💖 आमच्याबद्दल",head:"✨ कोक्वेट नेल सेट्स ✨",p1:"बॅले स्लिपर बो",d1:"3D बो आणि मोत्यांसह मिल्की पिंक.",p2:"स्ट्रॉबेरी मिल्क",d2:"हार्ट चार्म्ससह क्रोम पिंक ऑरा.",p3:"एंजेल क्लाउड फ्रेंच",d3:"सिल्व्हर स्टार स्पार्कल्ससह व्हाईट टिप्स.",ord:"ऑर्डर करा 💌",chat:"💬 चॅट",cTitle:"🎀 नेल असिस्टंट",cWelcome:"नमस्कार! 🎀 साईज, किंमत किंवा Navika, Naysa, Mira आणि Nandika बद्दल विचारा!",cPh:"प्रश्न लिहा...",cSend:"पाठवा",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
-  gu:{tag:"૪ બેસ્ટીઝ દ્વારા બનાવેલા કોક્વેટ પ્રેસ-ઓન નેલ્સ",shop:"✨ ખરીદી",sizing:"📏 નેલ સાઈઝ",reviews:"💌 રિવ્યુ",faq:"❓ પ્રશ્નો",about:"💖 અમારા વિશે",head:"✨ કોક્વેટ નેલ સેટ્સ ✨",p1:"બેલે સ્લિપર બો",d1:"3D બો અને મોતી સાથે મિલ્કી પિંક.",p2:"સ્ટ્રોબેરી મિલ્ક",d2:"હાર્ટ ચાર્મ્સ સાથે ક્રોમ પિંક ઓરા.",p3:"એન્જલ ક્લાઉड ફ્રેન્ચ",d3:"સિલ્વર સ્ટાર સાથે વ્હાઇટ ટિપ્સ.",ord:"ઓર્ડર કરો 💌",chat:"💬 ચેટ",cTitle:"🎀 નેલ આસિસ્ટન્ટ",cWelcome:"નમસ્તે! 🎀 સાઈઝ, કિંમત અથવા Navika, Naysa, Mira અને Nandika વિશે પૂછો!",cPh:"પ્રશ્ન લખો...",cSend:"મોકલો",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
+  gu:{tag:"૪ બેસ્ટીઝ દ્વારા બનાવેલા કોક્વેટ પ્રેસ-ઓન નેલ્સ",shop:"✨ ખરીદી",sizing:"📏 નેલ સાઈઝ",reviews:"💌 રિવ્યુ",faq:"❓ પ્રશ્નો",about:"💖 અમારા વિશે",head:"✨ કોક્વેટ નેલ સેટ્સ ✨",p1:"બેલે સ્લિપર બો",d1:"3D બો અને મોતી સાથે મિલ્કી પિંક.",p2:"સ્ટ્રોબેરી મિલ્ક",d2:"હાર્ટ ચાર્મ્સ સાથે ક્રોમ પિંક ઓરા.",p3:"એન્જલ ક્લાઉડ ફ્રેન્ચ",d3:"સિલ્વર સ્ટાર સાથે વ્હાઇટ ટિપ્સ.",ord:"ઓર્ડર કરો 💌",chat:"💬 ચેટ",cTitle:"🎀 નેલ આસિસ્ટન્ટ",cWelcome:"નમસ્તે! 🎀 સાઈઝ, કિંમત અથવા Navika, Naysa, Mira અને Nandika વિશે પૂછો!",cPh:"પ્રશ્ન લખો...",cSend:"મોકલો",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
   pa:{tag:"4 ਬੈਸਟੀਜ਼ ਵੱਲੋਂ ਬਣਾਏ ਗਏ ਪ੍ਰੈੱਸ-ਆਨ ਨੇਲਜ਼",shop:"✨ ਖਰੀਦੋ",sizing:"📏 ਨੇਲ ਸਾਈਜ਼",reviews:"💌 ਰੀਵਿਊ",faq:"❓ ਸਵਾਲ",about:"💖 ਸਾਡੇ ਬਾਰੇ",head:"✨ ਨੇਲ ਸੈੱਟ ✨",p1:"ਬੈਲੇ ਸਲਿੱਪਰ ਬੋ",d1:"3D ਬੋ ਅਤੇ ਮੋਤੀਆਂ ਨਾਲ ਮਿਲਕੀ ਪਿੰਕ।",p2:"ਸਟ੍ਰਾਬੇਰੀ ਮਿਲਕ",d2:"ਹਾਰਟ ਚਾਰਮਜ਼ ਨਾਲ ਪਿੰਕ ਔਰਾ।",p3:"ਏਂਜਲ ਕਲਾਉਡ ਫ੍ਰੈਂਚ",d3:"ਸਿਲਵਰ ਸਟਾਰ ਚਮਕ ਨਾਲ ਵ੍ਹਾਈਟ ਟਿਪਸ।",ord:"ਆਰਡਰ 💌",chat:"💬 ਗੱਲ ਕਰੋ",cTitle:"🎀 ਨੇਲ ਸਹਾਇਕ",cWelcome:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 🎀 ਸਾਈਜ਼, ਕੀਮਤ ਜਾਂ Navika, Naysa, Mira ਅਤੇ Nandika ਬਾਰੇ ਪੁੱਛੋ!",cPh:"ਸਵਾਲ ਲਿਖੋ...",cSend:"ਭੇਜੋ",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
   ur:{tag:"4 بہترین سہیلیوں کے بنے پریس آن ناخن",shop:"✨ خریداری",sizing:"📏 سائز",reviews:"💌 تبصرے",faq:"❓ سوالات",about:"💖 ہمارے بارے میں",head:"✨ کوکیٹ نیل سیٹس ✨",p1:"بیلے سلیپر بو",d1:"تھری ڈی بو اور موتیوں کے ساتھ ملکی پنک۔",p2:"اسٹرابیری ملک",d2:"ہارٹ چارمز کے ساتھ گلابی اورا۔",p3:"اینجل کلاؤڈ فرینچ",d3:"ستاروں کی چمک کے ساتھ سفید ٹپس۔",ord:"آرڈر کریں 💌",chat:"💬 چیٹ",cTitle:"🎀 نیل اسسٹنٹ",cWelcome:"السلام علیکم! 🎀 سائز، قیمت یا Navika، Naysa، Mira اور Nandika کے بارے میں پوچھیں!",cPh:"سوال لکھیں...",cSend:"بھیجیں",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
   tr:{tag:"4 yakın arkadaş tarafından el yapımı takma tırnaklar",shop:"✨ Mağaza",sizing:"📏 Ölçüler",reviews:"💌 Yorumlar",faq:"❓ SSS",about:"💖 Hakkımızda",head:"✨ Coquette Setleri ✨",p1:"Bale Patiği Fiyonk",d1:"3D fiyonklar ve incilerle süt pembesi.",p2:"Çilekli Süt",d2:"Kalp süslemeli krom pembe aura.",p3:"Melek Bulutu French",d3:"Gümüş yıldızlı beyaz uçlar.",ord:"Sipariş Ver 💌",chat:"💬 Sohbet",cTitle:"🎀 Tırnak Asistanı",cWelcome:"Merhaba! 🎀 Ölçüler, fiyatlar veya Navika, Naysa, Mira ve Nandika hakkında sor!",cPh:"Sorunu yaz...",cSend:"Gönder",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
@@ -233,6 +228,16 @@ function setLang(c,l){
   document.getElementById('chat-in').placeholder=t.cPh;
   document.querySelectorAll('.order-btn').forEach(b=>b.textContent=t.ord);
   go('shop');
+}
+function togglePayBox(){
+  const v=document.getElementById('o-pay').value;
+  document.getElementById('upi-box').classList.toggle('show',v==='UPI / GPay / PhonePe');
+  document.getElementById('card-box').classList.toggle('show',v==='Card / PayPal');
+  document.getElementById('u-id').required=(v==='UPI / GPay / PhonePe');
+  document.getElementById('u-ref').required=(v==='UPI / GPay / PhonePe');
+  document.getElementById('c-name').required=(v==='Card / PayPal');
+  document.getElementById('c-num').required=(v==='Card / PayPal');
+  document.getElementById('pay-submit-btn').textContent=(v==='Cash on Delivery (COD)'||!v)?'Confirm Order 🎀':'Submit Payment & Order 💌';
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
@@ -268,13 +273,7 @@ function sendChat(){
   const kb=[
     {id:'price',k:['price','cost','much','rupee','dollar','₹','$'],a:'💸 ₹220 ($2.65) – ₹280 ($3.35) max (+ Free Prep Kit)!'},
     {id:'size',k:['size','fit','mm','xs','small','medium','large'],a:'📏 XS: 14mm | S: 15mm | M: 16mm | L: 17mm. Size up if between sizes!'},
-    {id:'wear',k:['last','long','glue','tab','water','shower'],a:'⏳ Sticky tabs last 2–4 days; nail glue lasts 2–3 weeks!'},
-    {id:'reuse',k:['reus','remove','soak'],a:'♻️ Soak in warm soapy water for 10 mins & reuse up to 5 times!'},
-    {id:'founders',k:['who','about','bestie','navika','naysa','mira','nandika'],a:'💖 Founded by Navika, Naysa, Mira & Nandika!'},
-    {id:'contact',k:['email','gmail','contact','custom'],a:'📧 Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com'}
-  ];
-  let ans=null;
-  for(const item of kb){if(item.k.some(k=>t.includes(k))&&!used.has(item.id)){used.add(item.id);ans=item.a;break;}}
+}
 </script>
 </body>
 </html>
