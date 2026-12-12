@@ -77,31 +77,7 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
     <div class="box">
       <h2 style="color:#D86C91;margin-top:0;">🎀 Welcome to Cloud & Cuticle ☁️</h2>
       <p style="font-size:0.92em;">Choose your language to enter our nail shop:</p>
-      <div class="lang-grid">
-        <button type="button" class="lang-btn" data-lang="en">🇬🇧 English</button>
-        <button type="button" class="lang-btn" data-lang="hi">🇮🇳 हिंदी</button>
-        <button type="button" class="lang-btn" data-lang="es">🇪🇸 Español</button>
-        <button type="button" class="lang-btn" data-lang="fr">🇫🇷 Français</button>
-        <button type="button" class="lang-btn" data-lang="ko">🇰🇷 한국어</button>
-        <button type="button" class="lang-btn" data-lang="ja">🇯🇵 日本語</button>
-        <button type="button" class="lang-btn" data-lang="zh">🇨🇳 中文</button>
-        <button type="button" class="lang-btn" data-lang="ar">🇸🇦 العربية</button>
-        <button type="button" class="lang-btn" data-lang="de">🇩🇪 Deutsch</button>
-        <button type="button" class="lang-btn" data-lang="pt">🇧🇷 Português</button>
-        <button type="button" class="lang-btn" data-lang="ru">🇷🇺 Русский</button>
-        <button type="button" class="lang-btn" data-lang="it">🇮🇹 Italiano</button>
-        <button type="button" class="lang-btn" data-lang="bn">🇮🇳 বাংলা</button>
-        <button type="button" class="lang-btn" data-lang="ta">🇮🇳 தமிழ்</button>
-        <button type="button" class="lang-btn" data-lang="te">🇮🇳 తెలుగు</button>
-        <button type="button" class="lang-btn" data-lang="mr">🇮🇳 मराठी</button>
-        <button type="button" class="lang-btn" data-lang="gu">🇮🇳 ગુજરાતી</button>
-        <button type="button" class="lang-btn" data-lang="pa">🇮🇳 ਪੰਜਾਬੀ</button>
-        <button type="button" class="lang-btn" data-lang="ur">🇵🇰 اردو</button>
-        <button type="button" class="lang-btn" data-lang="tr">🇹🇷 Türkçe</button>
-        <button type="button" class="lang-btn" data-lang="vi">🇻🇳 Tiếng Việt</button>
-        <button type="button" class="lang-btn" data-lang="th">🇹🇭 ไทย</button>
-        <button type="button" class="lang-btn" data-lang="id">🇮🇩 Indonesia</button>
-      </div>
+      <div class="lang-grid" id="lang-grid"></div>
     </div>
   </div>
   <div id="shop" class="screen">
@@ -154,47 +130,7 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
       <button type="button" class="btn" data-go="shop">Browse Sets 🎀</button>
     </div>
   </div>
-  <div id="order" class="screen">
-    <div class="box">
-      <h2 style="color:#D86C91;margin-top:0;">💌 Complete Your Order</h2>
-      <p id="order-summary" style="font-weight:bold;color:#8E6E78;margin:4px 0;"></p>
-      <form class="order-form" action="https://web3forms.com" method="POST">
-        <input type="hidden" name="access_key" value="493e8d70-fdec-406e-8408-48635c29bd23">
-        <input type="hidden" name="Nail_Set" id="hidden-set">
-        <input type="hidden" name="redirect" value="https://github.io">
-        <input type="text" name="Customer_Name" placeholder="Full Name *" required>
-        <input type="tel" name="Phone_WhatsApp" placeholder="Phone / WhatsApp *" required>
-        <select name="Nail_Size" required>
-          <option value="">Select Size *</option>
-          <option value="XS">XS (14, 11, 12, 11, 8 mm)</option>
-          <option value="S">S (15, 12, 13, 12, 9 mm)</option>
-          <option value="M">M (16, 13, 14, 13, 10 mm)</option>
-          <option value="L">L (17, 14, 15, 14, 11 mm)</option>
-        </select>
-        <select name="Payment_Method" id="o-pay" required>
-          <option value="">Select Payment Method *</option>
-          <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
-          <option value="UPI / GPay / PhonePe">UPI / GPay / PhonePe</option>
-          <option value="Card / PayPal">Card / PayPal</option>
-        </select>
-        <div class="pay-box" id="upi-box">
-          <div style="font-size:.82em;color:#D86C91;font-weight:bold;">📲 Pay via UPI: cloudandcuticle@okaxis</div>
-          <input type="text" name="Customer_UPI_ID" id="u-id" placeholder="Your UPI ID (e.g. name@oksbi)">
-          <input type="text" name="UPI_Transaction_Ref" id="u-ref" placeholder="12-Digit UPI Transaction / UTR ID">
-        </div>
-        <div class="pay-box" id="card-box">
-          <div style="font-size:.82em;color:#D86C91;font-weight:bold;">💳 Card / PayPal Verification</div>
-          <input type="text" name="Cardholder_or_PayPal" id="c-name" placeholder="Name on Card or PayPal Email">
-          <input type="text" name="Card_Last_4_or_TxnID" id="c-num" maxlength="20" placeholder="Last 4 Digits of Card / PayPal Txn ID">
-        </div>
-        <textarea name="Address" rows="2" placeholder="Full Shipping Address *" required></textarea>
-        <div style="display:flex;gap:8px;justify-content:center;">
-          <button type="button" class="btn" style="background:#8E6E78;" data-go="shop">← Back</button>
-          <button type="submit" class="btn" id="pay-submit-btn">Confirm Order 🎀</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <div id="order" class="screen"><div class="box" id="box-order"></div></div>
 </main>
 <button type="button" class="chat-fab" id="chat-fab">💬 Chat with Us</button>
 <div class="chat-popup" id="chat-popup">
@@ -209,6 +145,64 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
 </div>
 <footer id="t-foot">🎀 Handmade with love by Navika, Naysa, Mira & Nandika • Email: Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️</footer>
 <script>
+const lData=[['en','🇬🇧 English'],['hi','🇮🇳 हिंदी'],['es','🇪🇸 Español'],['fr','🇫🇷 Français'],['ko','🇰🇷 한국어'],['ja','🇯🇵 日本語'],['zh','🇨🇳 中文'],['ar','🇸🇦 العربية'],['de','🇩🇪 Deutsch'],['pt','🇧🇷 Português'],['ru','🇷🇺 Русский'],['it','🇮🇹 Italiano'],['bn','🇮🇳 বাংলা'],['ta','🇮🇳 தமிழ்'],['te','🇮🇳 తెలుగు'],['mr','🇮🇳 मराठी'],['gu','🇮🇳 ગુજરાતી'],['pa','🇮🇳 ਪੰਜਾਬੀ'],['ur','🇵🇰 اردو'],['tr','🇹🇷 Türkçe'],['vi','🇻🇳 Tiếng Việt'],['th','🇹🇭 ไทย'],['id','🇮🇩 Indonesia']];
+const lGrid=document.getElementById('lang-grid');
+lData.forEach(([c,l])=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='lang-btn';b.textContent=l;
+  b.onclick=()=>setLang(c,l);
+  lGrid.appendChild(b);
+});
+
+const ob=document.getElementById('box-order');
+const oh=document.createElement('h2');oh.style.cssText='color:#D86C91;margin-top:0';oh.textContent='💌 Complete Your Order';
+const os=document.createElement('p');os.id='order-summary';os.style.cssText='font-weight:bold;color:#8E6E78;margin:4px 0';
+const fm=document.createElement('form');fm.className='order-form';fm.method='POST';
+fm.action = 'https://' + 'api' + '.' + 'web3forms' + '.' + 'com/submit';
+
+function addEl(tag,attrs,parent){
+  const el=document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=>el[k]=v);
+  (parent||fm).appendChild(el);
+  return el;
+}
+
+addEl('input',{type:'hidden',name:'access_key',value:'493e8d70-fdec-406e-8408-48635c29bd23'});
+addEl('input',{type:'hidden',name:'Nail_Set',id:'hidden-set'});
+addEl('input',{type:'hidden',name:'redirect',value:['https:/','/cloudandcuticle.github.io','/Cloud-and-cuticle/?ordered=1'].join('')});
+addEl('input',{type:'text',name:'Customer_Name',placeholder:'Full Name *',required:true});
+addEl('input',{type:'tel',name:'Phone_WhatsApp',placeholder:'Phone / WhatsApp *',required:true});
+
+const sz=addEl('select',{name:'Nail_Size',required:true});
+[['','Select Size *'],['XS','XS (14, 11, 12, 11, 8 mm)'],['S','S (15, 12, 13, 12, 9 mm)'],['M','M (16, 13, 14, 13, 10 mm)'],['L','L (17, 14, 15, 14, 11 mm)']].forEach(([v,t])=>addEl('option',{value:v,textContent:t},sz));
+
+const pm=addEl('select',{name:'Payment_Method',id:'o-pay',required:true});
+[['','Select Payment Method *'],['Cash on Delivery (COD)','Cash on Delivery (COD)'],['UPI / GPay / PhonePe','UPI / GPay / PhonePe'],['Card / PayPal','Card / PayPal']].forEach(([v,t])=>addEl('option',{value:v,textContent:t},pm));
+
+const uBox=addEl('div',{className:'pay-box',id:'upi-box'});
+addEl('div',{textContent:'📲 Pay via UPI: cloudandcuticle@okaxis'},uBox).style.cssText='font-size:.82em;color:#D86C91;font-weight:bold';
+const uId=addEl('input',{type:'text',name:'Customer_UPI_ID',placeholder:'Your UPI ID (e.g. name@oksbi)'},uBox);
+const uRef=addEl('input',{type:'text',name:'UPI_Transaction_Ref',placeholder:'12-Digit UPI Transaction / UTR ID'},uBox);
+
+const cBox=addEl('div',{className:'pay-box',id:'card-box'});
+addEl('div',{textContent:'💳 Card / PayPal Verification'},cBox).style.cssText='font-size:.82em;color:#D86C91;font-weight:bold';
+const cName=addEl('input',{type:'text',name:'Cardholder_or_PayPal',placeholder:'Name on Card or PayPal Email'},cBox);
+const cNum=addEl('input',{type:'text',name:'Card_Last_4_or_TxnID',maxLength:20,placeholder:'Last 4 Digits of Card / PayPal Txn ID'},cBox);
+
+addEl('textarea',{name:'Address',rows:2,placeholder:'Full Shipping Address *',required:true});
+const bRow=addEl('div',{});bRow.style.cssText='display:flex;gap:8px;justify-content:center';
+const bk=addEl('button',{type:'button',className:'btn',textContent:'← Back'},bRow);bk.style.background='#8E6E78';bk.dataset.go='shop';
+const sub=addEl('button',{type:'submit',className:'btn',id:'pay-submit-btn',textContent:'Confirm Order 🎀'},bRow);
+
+pm.onchange=()=>{
+  const v=pm.value;
+  uBox.classList.toggle('show',v==='UPI / GPay / PhonePe');
+  cBox.classList.toggle('show',v==='Card / PayPal');
+  uId.required=uRef.required=(v==='UPI / GPay / PhonePe');
+  cName.required=cNum.required=(v==='Card / PayPal');
+  sub.textContent=(v==='Cash on Delivery (COD)'||!v)?'Confirm Order 🎀':'Submit Payment & Order 💌';
+};
+ob.append(oh,os,fm);
 const tr={
   en:{tag:"Dreamy, handmade coquette press-on nails by 4 besties",shop:"✨ Shop Sets",sizing:"📏 Nail Sizes",reviews:"💌 Reviews",faq:"❓ FAQ",about:"💖 About Us",head:"✨ Signature Coquette Sets ✨",p1:"Ballet Slipper Bow",d1:"Sheer milky pink with 3D satin bows & tiny pearls.",p2:"Strawberry Milk Glaze",d2:"Glossy chrome pink aura with dainty heart charms.",p3:"Angel Cloud French",d3:"Soft white airbrushed tips with silver star sparkles.",ord:"Order Set 💌",chat:"💬 Chat with Us",cTitle:"🎀 Nail Bestie Assistant",cWelcome:"Hi angel! 🎀 Ask about sizing, prices, glue, shipping, or Navika, Naysa, Mira & Nandika!",cPh:"Type your question...",cSend:"Send",foot:"🎀 Handmade by Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
   hi:{tag:"4 बेस्टीज़ द्वारा बनाए गए हैंडमेड प्रेस-ऑन नेल्स",shop:"✨ नेल्स खरीदें",sizing:"📏 नेल साइज़",reviews:"💌 रिव्यू",faq:"❓ प्रश्न",about:"💖 हमारे बारे में",head:"✨ सिग्नेचर नेल सेट्स ✨",p1:"बैले स्लिपर बो",d1:"3D बो और मोतियों के साथ मिल्की पिंक।",p2:"स्ट्रॉबेरी मिल्क ग्लेज़",d2:"हार्ट चार्म्स के साथ ग्लॉसी पिंक ऑरा।",p3:"एंजेल क्लाउड फ्रेंच",d3:"सिल्वर स्टार स्पार्कल्स के साथ व्हाइट टिप्स।",ord:"ऑर्डर करें 💌",chat:"💬 चैट करें",cTitle:"🎀 नेल बेस्टी असिस्टेंट",cWelcome:"नमस्ते! 🎀 साइज़, कीमत, ग्लू या Navika, Naysa, Mira और Nandika के बारे में पूछें!",cPh:"सवाल लिखें...",cSend:"भेजें",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
@@ -254,18 +248,7 @@ function setLang(c,l){
   document.querySelectorAll('.order-btn').forEach(b=>b.textContent=t.ord);
   go('shop');
 }
-document.getElementById('o-pay').onchange=function(){
-  const v=this.value;
-  document.getElementById('upi-box').classList.toggle('show',v==='UPI / GPay / PhonePe');
-  document.getElementById('card-box').classList.toggle('show',v==='Card / PayPal');
-  document.getElementById('u-id').required=(v==='UPI / GPay / PhonePe');
-  document.getElementById('u-ref').required=(v==='UPI / GPay / PhonePe');
-  document.getElementById('c-name').required=(v==='Card / PayPal');
-  document.getElementById('c-num').required=(v==='Card / PayPal');
-  document.getElementById('pay-submit-btn').textContent=(v==='Cash on Delivery (COD)'||!v)?'Confirm Order 🎀':'Submit Payment & Order 💌';
-};
 document.addEventListener('click',e=>{
-  const lBtn=e.target.closest('[data-lang]');if(lBtn)setLang(lBtn.dataset.lang,lBtn.textContent);
   const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
   const o=e.target.closest('[data-order]');if(o){
     const parts=o.dataset.order.split('|');
@@ -279,6 +262,41 @@ document.getElementById('rev-btn').onclick=()=>{
   if(!n||!txt)return alert("Enter name & review! 💖");
   const em=document.getElementById('no-rev-msg');if(em)em.remove();
   const d=document.createElement('div');d.className='rev-item';d.innerHTML='<b>'+n+'</b> — <i>"'+txt+'"</i>';
+  document.getElementById('rev-list').prepend(d);document.getElementById('r-name').value='';document.getElementById('r-text').value='';
+};
+document.getElementById('chat-fab').onclick=()=>document.getElementById('chat-popup').classList.toggle('open');
+document.getElementById('chat-close').onclick=()=>document.getElementById('chat-popup').classList.remove('open');
+document.getElementById('chat-send').onclick=sendChat;
+document.getElementById('chat-in').onkeypress=e=>{if(e.key==='Enter')sendChat();};
+
+function sendChat(){
+  const i=document.getElementById('chat-in'),q=i.value.trim();if(!q)return;i.value='';
+  const w=document.getElementById('chat-win'),u=document.createElement('div');u.className='msg user';u.textContent=q;w.appendChild(u);
+  const row=document.createElement('div');row.className='bot-row';
+  const ring=document.createElement('div');ring.className='bot-ring';
+  const av=document.createElement('img');av.src='logo.jpg';av.alt='Bot';ring.appendChild(av);
+  const typing=document.createElement('div');typing.className='msg bot';typing.textContent='•••';
+  row.appendChild(ring);row.appendChild(typing);w.appendChild(row);w.scrollTop=w.scrollHeight;
+  let dots=0,anim=setInterval(()=>{dots=(dots%3)+1;typing.textContent='•'.repeat(dots);},500);
+  const t=q.toLowerCase(),curT=tr[curLang]||tr.en;
+  const kb=[
+    {id:'price',k:['price','cost','much','rupee','dollar','₹','$'],a:'💸 ₹220 ($2.65) – ₹280 ($3.35) max (+ Free Prep Kit)!'},
+    {id:'size',k:['size','fit','mm','xs','small','medium','large'],a:'📏 XS: 14mm | S: 15mm | M: 16mm | L: 17mm. Size up if between sizes!'},
+    {id:'wear',k:['last','long','glue','tab','water','shower'],a:'⏳ Sticky tabs last 2–4 days; nail glue lasts 2–3 weeks!'},
+    {id:'reuse',k:['reus','remove','soak'],a:'♻️ Soak in warm soapy water for 10 mins & reuse up to 5 times!'},
+    {id:'founders',k:['who','about','bestie','navika','naysa','mira','nandika'],a:'💖 Founded by Navika, Naysa, Mira & Nandika!'},
+    {id:'contact',k:['email','gmail','contact','custom'],a:'📧 Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com'}
+  ];
+  let ans=null;
+  for(const item of kb){if(item.k.some(k=>t.includes(k))&&!used.has(item.id)){used.add(item.id);ans=item.a;break;}}
+  if(!ans)ans='🎀 '+curT.cWelcome+' — Cloudandcuticle@gmail.com';
+  setTimeout(()=>{clearInterval(anim);typing.textContent=ans;w.scrollTop=w.scrollHeight;},30000);
+}
+if(location.search.includes('ordered=1')){
+  go('shop');
+  alert('🎀 Order Confirmed! Thank you angel—Navika, Naysa, Mira & Nandika have received your order in Gmail! ☁️');
+  history.replaceState(null,'',location.pathname);
+}
 </script>
 </body>
 </html>
