@@ -137,8 +137,6 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
   </div>
   <div class="chat-row"><input type="text" id="chat-in" placeholder="Type your question..."><button type="button" class="btn" id="chat-send" style="margin-top:0;padding:5px 10px;">Send</button></div>
 </div>
-<footer id="t-foot">🎀 Handmade with love by Navika, Naysa, Mira & Nandika • Email: Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️</footer>
-
 <script src="https://unpkg.com"></script>
 <script>
 commentBox('5640019913998336-proj');
@@ -282,7 +280,7 @@ function sendChat(){
   let ans=null;
   for(const item of kb){if(item.k.some(k=>t.includes(k))&&!used.has(item.id)){used.add(item.id);ans=item.a;break;}}
   if(!ans)ans='🎀 '+curT.cWelcome+' — Cloudandcuticle@gmail.com';
-  setTimeout(()=>{clearInterval(anim);typing.textContent=ans;w.scrollTop=w.scrollHeight;},30000);
+  setTimeout(()=>{clearInterval(anim);typing.textContent=ans;w.scrollTop=w.scrollHeight;},1000);
 }
 if(location.search.includes('ordered=1')){
   go('shop');
