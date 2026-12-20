@@ -34,7 +34,9 @@ main{flex-grow:1;display:flex;align-items:center;justify-content:center;padding:
 table{width:100%;max-width:440px;margin:10px auto;border-collapse:collapse;background:#FFF5F7}
 th,td{padding:6px;border:1px solid #F9C6D7;font-size:.88em}
 th{background:#FFE4EC;color:#D86C91}
-.commentbox-wrap{max-height:360px;overflow-y:auto;text-align:left;padding-right:4px}
+.rev-list{max-height:180px;overflow-y:auto;margin-bottom:10px;text-align:left}
+.rev-item{background:#FFF5F7;border:1px solid #F9C6D7;border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.85em}
+.rev-form{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border-top:1px dashed #F4A6C0;padding-top:10px}
 input,select,textarea{padding:7px 12px;border-radius:14px;border:1.5px solid #F4A6C0;font-family:Georgia,serif;font-size:.84em}
 .faq-list{text-align:left;display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .faq-item{background:#FFF5F7;border:1px solid #F9C6D7;border-radius:12px;padding:8px 12px;font-size:.85em}
@@ -101,8 +103,11 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
   <div id="reviews" class="screen">
     <div class="box">
       <h2 style="color:#D86C91;margin-top:0;">💌 Customer Reviews</h2>
-      <div class="commentbox-wrap">
-        <div class="commentbox"></div>
+      <div class="rev-list" id="rev-list"><p id="no-rev-msg" style="font-style:italic;color:#8E6E78;font-size:0.86em;">Loading reviews... 💖</p></div>
+      <div class="rev-form">
+        <input type="text" id="r-name" placeholder="Your name">
+        <input type="text" id="r-text" placeholder="Write your review..." style="flex-grow:1;">
+        <button type="button" class="btn" id="rev-btn" style="margin-top:0;">Post 🎀</button>
       </div>
     </div>
   </div>
@@ -138,14 +143,76 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
   <div class="chat-row"><input type="text" id="chat-in" placeholder="Type your question..."><button type="button" class="btn" id="chat-send" style="margin-top:0;padding:5px 10px;">Send</button></div>
 </div>
 <footer id="t-foot">🎀 Handmade with love by Navika, Naysa, Mira & Nandika • Email: Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️</footer>
-<script src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
-<script>
-try {
-  commentBox('5640019913998336-proj');
-} catch (e) {
-  console.log('CommentBox:', e);
-}
+  const gBase = "https://www.gstatic" + ".com/firebasejs/13.5.1/";
+  const { initializeApp } = await import(gBase + "firebase-app.js");
+  const { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } = await import(gBase + "firebase-firestore.js");
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyB28FE3KM-jBjUtdtTAcw-L63rA5tdZ-f0",
+    authDomain: "cloud-and-cuticle." + "firebaseapp.com",
+    projectId: "cloud-and-cuticle",
+    storageBucket: "cloud-and-cuticle.firebasestorage.app",
+    messagingSenderId: "380756526227",
+    appId: "1:380756526227:web:02c81000d87a0ed69a3966"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const revList = document.getElementById('rev-list');
+
+  async function loadReviews() {
+    try {
+      const q = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+      revList.innerHTML = "";
+      if (snap.empty) {
+        revList.innerHTML = '<p style="font-style:italic;color:#8E6E78;font-size:0.86em;">No reviews yet! Post one below 💖</p>';
+        return;
+      }
+      snap.forEach(doc => {
+        const data = doc.data();
+        const d = document.createElement('div');
+        d.className = 'rev-item';
+        const b = document.createElement('b');
+        b.textContent = data.name;
+        const i = document.createElement('i');
+        i.textContent = ' — "' + data.text + '"';
+        d.append(b, i);
+        revList.appendChild(d);
+      });
+    } catch (err) {
+      revList.innerHTML = '<p style="font-style:italic;color:#8E6E78;font-size:0.86em;">No reviews yet! Post one below 💖</p>';
+    }
+  }
+
+  document.getElementById('rev-btn').onclick = async () => {
+    const nEl = document.getElementById('r-name');
+    const tEl = document.getElementById('r-text');
+    const n = nEl.value.trim();
+    const txt = tEl.value.trim();
+    if (!n || !txt) return alert("Enter name & review! 💖");
+    const btn = document.getElementById('rev-btn');
+    btn.disabled = true;
+    btn.textContent = "Posting...";
+    try {
+      await addDoc(collection(db, "reviews"), {
+        name: n,
+        text: txt,
+        createdAt: serverTimestamp()
+      });
+      nEl.value = '';
+      tEl.value = '';
+      await loadReviews();
+    } catch (err) {
+      alert("Could not post review right now. Try again! 🎀");
+    }
+    btn.disabled = false;
+    btn.textContent = "Post 🎀";
+  };
+
+  loadReviews();
+</script>
+<script>
 const lData=[['en','🇬🇧 English'],['hi','🇮🇳 हिंदी'],['es','🇪🇸 Español'],['fr','🇫🇷 Français'],['ko','🇰🇷 한국어'],['ja','🇯🇵 日本語'],['zh','🇨🇳 中文'],['ar','🇸🇦 العربية'],['de','🇩🇪 Deutsch'],['pt','🇧🇷 Português'],['ru','🇷🇺 Русский'],['it','🇮🇹 Italiano'],['bn','🇮🇳 বাংলা'],['ta','🇮🇳 தமிழ்'],['te','🇮🇳 తెలుగు'],['mr','🇮🇳 मराठी'],['gu','🇮🇳 ગુજરાતી'],['pa','🇮🇳 ਪੰਜਾਬੀ'],['ur','🇵🇰 اردو'],['tr','🇹🇷 Türkçe'],['vi','🇻🇳 Tiếng Việt'],['th','🇹🇭 ไทย'],['id','🇮🇩 Indonesia']];
 const lGrid=document.getElementById('lang-grid');
 lData.forEach(([c,l])=>{
