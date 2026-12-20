@@ -137,9 +137,14 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
   </div>
   <div class="chat-row"><input type="text" id="chat-in" placeholder="Type your question..."><button type="button" class="btn" id="chat-send" style="margin-top:0;padding:5px 10px;">Send</button></div>
 </div>
-<script src="https://unpkg.com"></script>
+<footer id="t-foot">🎀 Handmade with love by Navika, Naysa, Mira & Nandika • Email: Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️</footer>
+<script src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
 <script>
-commentBox('5640019913998336-proj');
+try {
+  commentBox('5640019913998336-proj');
+} catch (e) {
+  console.log('CommentBox:', e);
+}
 
 const lData=[['en','🇬🇧 English'],['hi','🇮🇳 हिंदी'],['es','🇪🇸 Español'],['fr','🇫🇷 Français'],['ko','🇰🇷 한국어'],['ja','🇯🇵 日本語'],['zh','🇨🇳 中文'],['ar','🇸🇦 العربية'],['de','🇩🇪 Deutsch'],['pt','🇧🇷 Português'],['ru','🇷🇺 Русский'],['it','🇮🇹 Italiano'],['bn','🇮🇳 বাংলা'],['ta','🇮🇳 தமிழ்'],['te','🇮🇳 తెలుగు'],['mr','🇮🇳 मराठी'],['gu','🇮🇳 ગુજરાતી'],['pa','🇮🇳 ਪੰਜਾਬੀ'],['ur','🇵🇰 اردو'],['tr','🇹🇷 Türkçe'],['vi','🇻🇳 Tiếng Việt'],['th','🇹🇭 ไทย'],['id','🇮🇩 Indonesia']];
 const lGrid=document.getElementById('lang-grid');
@@ -154,7 +159,7 @@ const ob=document.getElementById('box-order');
 const oh=document.createElement('h2');oh.style.cssText='color:#D86C91;margin-top:0';oh.textContent='💌 Complete Your Order';
 const os=document.createElement('p');os.id='order-summary';os.style.cssText='font-weight:bold;color:#8E6E78;margin:4px 0';
 const fm=document.createElement('form');fm.className='order-form';fm.method='POST';
-fm.action = 'https://' + 'api' + '.' + 'web3forms' + '.' + 'com/submit';
+fm.action='https://'+'api'+'.'+'web3forms'+'.'+'com/submit';
 
 function addEl(tag,attrs,parent){
   const el=document.createElement(tag);
@@ -224,7 +229,6 @@ const tr={
   th:{tag:"เล็บปลอมแฮนด์เมดจาก 4 เพื่อนซี้",shop:"✨ เลือกซื้อ",sizing:"📏 ขนาดเล็บ",reviews:"💌 รีวิว",faq:"❓ คำถาม",about:"💖 เกี่ยวกับเรา",head:"✨ เซ็ตเล็บซิกเนเจอร์ ✨",p1:"โบว์บัลเลต์",d1:"สีชมพูนมติดโบว์ซาติน 3D และไข่มุก",p2:"สตรอว์เบอร์รีมิลค์",d2:"สีชมพูโครมพร้อมจี้หัวใจ",p3:"แองเจิลคลาวด์เฟรนช์",d3:"ปลายเล็บสีขาวพร้อมประกายดาว",ord:"สั่งซื้อ 💌",chat:"💬 แชท",cTitle:"🎀 ผู้ช่วยร้านเล็บ",cWelcome:"สวัสดีค่ะ! 🎀 สอบถามเรื่องขนาด ราคา หรือ Navika, Naysa, Mira และ Nandika ได้เลย!",cPh:"พิมพ์คำถาม...",cSend:"ส่ง",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"},
   id:{tag:"Kuku palsu coquette buatan tangan 4 sahabat",shop:"✨ Belanja",sizing:"📏 Ukuran",reviews:"💌 Ulasan",faq:"❓ FAQ",about:"💖 Tentang Kami",head:"✨ Koleksi Coquette ✨",p1:"Pita Balet",d1:"Pink susu dengan pita 3D & mutiara.",p2:"Stroberi Susu",d2:"Aura pink krom dengan hiasan hati.",p3:"French Awan Malaikat",d3:"Ujung putih dengan kilau bintang.",ord:"Pesan 💌",chat:"💬 Chat",cTitle:"🎀 Asisten Nail",cWelcome:"Hai cantik! 🎀 Tanya soal ukuran, harga, atau Navika, Naysa, Mira & Nandika!",cPh:"Ketik pertanyaan...",cSend:"Kirim",foot:"🎀 Navika, Naysa, Mira & Nandika • Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️"}
 };
-
 let curLang='en',used=new Set();
 function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
