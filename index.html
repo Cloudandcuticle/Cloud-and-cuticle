@@ -34,9 +34,7 @@ main{flex-grow:1;display:flex;align-items:center;justify-content:center;padding:
 table{width:100%;max-width:440px;margin:10px auto;border-collapse:collapse;background:#FFF5F7}
 th,td{padding:6px;border:1px solid #F9C6D7;font-size:.88em}
 th{background:#FFE4EC;color:#D86C91}
-.rev-list{max-height:150px;overflow-y:auto;margin-bottom:10px;text-align:left}
-.rev-item{background:#FFF5F7;border:1px solid #F9C6D7;border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.85em}
-.rev-form{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border-top:1px dashed #F4A6C0;padding-top:10px}
+.commentbox-wrap{max-height:360px;overflow-y:auto;text-align:left;padding-right:4px}
 input,select,textarea{padding:7px 12px;border-radius:14px;border:1.5px solid #F4A6C0;font-family:Georgia,serif;font-size:.84em}
 .faq-list{text-align:left;display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .faq-item{background:#FFF5F7;border:1px solid #F9C6D7;border-radius:12px;padding:8px 12px;font-size:.85em}
@@ -97,18 +95,14 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
         <tr><td><b>S</b></td><td>15mm</td><td>12mm</td><td>13mm</td><td>12mm</td><td>9mm</td></tr>
         <tr><td><b>M</b></td><td>16mm</td><td>13mm</td><td>14mm</td><td>13mm</td><td>10mm</td></tr>
         <tr><td><b>L</b></td><td>17mm</td><td>14mm</td><td>15mm</td><td>14mm</td><td>11mm</td></tr>
-      </table>
-      <p style="font-size:0.82em;margin-bottom:0;">💡 <i>Between sizes? Size up and gently file the sides!</i></p>
+      </table> <p style="font-size:0.82em;margin-bottom:0;">💡 <i>Between sizes? Size up and gently file the sides!</i></p>
     </div>
   </div>
   <div id="reviews" class="screen">
     <div class="box">
       <h2 style="color:#D86C91;margin-top:0;">💌 Customer Reviews</h2>
-      <div class="rev-list" id="rev-list"><p id="no-rev-msg" style="font-style:italic;color:#8E6E78;font-size:0.86em;">No reviews yet! Post one below 💖</p></div>
-      <div class="rev-form">
-        <input type="text" id="r-name" placeholder="Your name">
-        <input type="text" id="r-text" placeholder="Write your review..." style="flex-grow:1;">
-        <button type="button" class="btn" id="rev-btn" style="margin-top:0;">Post 🎀</button>
+      <div class="commentbox-wrap">
+        <div class="commentbox"></div>
       </div>
     </div>
   </div>
@@ -144,7 +138,11 @@ footer{background:#FFE4EC;padding:8px;font-size:.8em}
   <div class="chat-row"><input type="text" id="chat-in" placeholder="Type your question..."><button type="button" class="btn" id="chat-send" style="margin-top:0;padding:5px 10px;">Send</button></div>
 </div>
 <footer id="t-foot">🎀 Handmade with love by Navika, Naysa, Mira & Nandika • Email: Cloud.andcuticle.m.cac@gmail.com | Cloudandcuticle@gmail.com ☁️</footer>
+
+<script src="https://unpkg.com"></script>
 <script>
+commentBox('5640019913998336-proj');
+
 const lData=[['en','🇬🇧 English'],['hi','🇮🇳 हिंदी'],['es','🇪🇸 Español'],['fr','🇫🇷 Français'],['ko','🇰🇷 한국어'],['ja','🇯🇵 日本語'],['zh','🇨🇳 中文'],['ar','🇸🇦 العربية'],['de','🇩🇪 Deutsch'],['pt','🇧🇷 Português'],['ru','🇷🇺 Русский'],['it','🇮🇹 Italiano'],['bn','🇮🇳 বাংলা'],['ta','🇮🇳 தமிழ்'],['te','🇮🇳 తెలుగు'],['mr','🇮🇳 मराठी'],['gu','🇮🇳 ગુજરાતી'],['pa','🇮🇳 ਪੰਜਾਬੀ'],['ur','🇵🇰 اردو'],['tr','🇹🇷 Türkçe'],['vi','🇻🇳 Tiếng Việt'],['th','🇹🇭 ไทย'],['id','🇮🇩 Indonesia']];
 const lGrid=document.getElementById('lang-grid');
 lData.forEach(([c,l])=>{
@@ -257,13 +255,7 @@ document.addEventListener('click',e=>{
     go('order');
   }
 });
-document.getElementById('rev-btn').onclick=()=>{
-  const n=document.getElementById('r-name').value.trim(),txt=document.getElementById('r-text').value.trim();
-  if(!n||!txt)return alert("Enter name & review! 💖");
-  const em=document.getElementById('no-rev-msg');if(em)em.remove();
-  const d=document.createElement('div');d.className='rev-item';d.innerHTML='<b>'+n+'</b> — <i>"'+txt+'"</i>';
-  document.getElementById('rev-list').prepend(d);document.getElementById('r-name').value='';document.getElementById('r-text').value='';
-};
+
 document.getElementById('chat-fab').onclick=()=>document.getElementById('chat-popup').classList.toggle('open');
 document.getElementById('chat-close').onclick=()=>document.getElementById('chat-popup').classList.remove('open');
 document.getElementById('chat-send').onclick=sendChat;
